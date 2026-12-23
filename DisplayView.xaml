@@ -1,0 +1,15 @@
+<UserControl x:Class="RustToolkit.DisplayView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<StackPanel>
+            <TextBlock Style="{StaticResource Title}" Text="Resolución" />
+            <TextBlock Style="{StaticResource Subtitle}" Text="Cambia temporalmente el modo de pantalla principal entre los modos que Windows admite." />
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Pantalla principal actual" Foreground="{StaticResource Muted}" />
+              <TextBlock x:Name="CurrentDisplay" Text="—" FontSize="24" FontWeight="Bold" Margin="0,5,0,18" />
+              <TextBlock Text="Resolución y frecuencia" FontWeight="SemiBold" Margin="0,0,0,6" />
+              <ComboBox x:Name="DisplayModeChoice"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" Foreground="#171A20"/></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+              <WrapPanel><Button x:Name="ApplyDisplayButton" Style="{StaticResource Primary}" Content="Probar 15 segundos" /><Button x:Name="KeepDisplayButton" IsEnabled="False" Content="Conservar temporalmente" /><Button Content="Restaurar anterior" x:Name="RestoreDisplayButton" /><Button Content="Actualizar" x:Name="RefreshDisplayButton" /></WrapPanel>
+              <TextBlock x:Name="DisplayFeedback" Text="La prueba vuelve al modo anterior si no la confirmas." Foreground="{StaticResource Muted}" Margin="0,7,0,0" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Style="{StaticResource Section}" Text="Escalado en Rust" /><TextBlock Text="Para DLSS, escalado de renderizado y pantalla completa usa el menú gráfico de Rust. La resolución del escritorio puede no afectar al juego en pantalla completa exclusiva." Foreground="{StaticResource Muted}" /></StackPanel></Border>
+          </StackPanel>
+</UserControl>

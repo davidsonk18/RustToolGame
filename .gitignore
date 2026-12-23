@@ -1,0 +1,30 @@
+# Build outputs and IDE state
+bin/
+obj/
+publish/
+artifacts/
+.vs/
+.idea/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.msi
+*.zip
+
+# Local settings, credentials and diagnostics
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.secrets.json
+*.log
+*.csv
+*-session.json
+local.settings.json
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini

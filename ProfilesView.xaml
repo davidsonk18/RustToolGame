@@ -1,0 +1,22 @@
+<UserControl x:Class="RustToolkit.ProfilesView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<StackPanel>
+            <TextBlock Style="{StaticResource Title}" Text="Rendimiento" />
+            <TextBlock Style="{StaticResource Subtitle}" Text="Perfiles orientativos para configurar el juego desde sus opciones oficiales." />
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="Selecciona un objetivo" />
+              <ComboBox x:Name="ProfileChoice" SelectedIndex="0">
+                <ComboBoxItem Content="Fluidez · FPS estables" /><ComboBoxItem Content="Equilibrado · calidad y rendimiento" /><ComboBoxItem Content="Ahorro · sesión de baja carga" />
+              </ComboBox>
+              <TextBlock x:Name="ProfileDescription" Margin="0,3,0,14" Foreground="{StaticResource Muted}" />
+              <TextBlock Text="Límite FPS que aplicarás manualmente" FontWeight="SemiBold" Margin="0,0,0,5" />
+              <ComboBox x:Name="FpsChoice" SelectedIndex="4"><ComboBoxItem Content="15" /><ComboBoxItem Content="20" /><ComboBoxItem Content="30" /><ComboBoxItem Content="60" /><ComboBoxItem Content="90" /><ComboBoxItem Content="120" /><ComboBoxItem Content="144" /><ComboBoxItem Content="165" /><ComboBoxItem Content="240" /></ComboBox>
+              <WrapPanel><Button Style="{StaticResource Primary}" Content="Copiar comando de límite" x:Name="CopyFpsButton" /><Button Content="Copiar estadísticas (perf 4)" x:Name="CopyPerfButton" /><Button Content="Copiar benchmark" x:Name="CopyBenchmarkButton" /></WrapPanel>
+              <TextBlock Text="Pega tú mismo el comando en la consola F1 de Rust. Los perfiles son recomendaciones y no alteran archivos del juego." Foreground="{StaticResource Muted}" FontSize="12" />
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="Compara tus resultados" />
+              <TextBlock Text="Utiliza el benchmark del juego y la grabación de diagnóstico del Toolkit en dos sesiones equivalentes. Cambia una opción a la vez." Foreground="{StaticResource Muted}" Margin="0,0,0,12" />
+              <Button Content="Abrir diagnóstico" Tag="DiagnosticsPage" HorizontalAlignment="Left" x:Name="NavigateButton" />
+            </StackPanel></Border>
+          </StackPanel>
+</UserControl>
